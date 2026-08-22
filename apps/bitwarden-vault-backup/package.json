@@ -1,0 +1,19 @@
+{
+  "name": "vaultnest",
+  "productName": "VaultNest",
+  "version": "0.1.0",
+  "description": "Lightweight encrypted daily Bitwarden vault backups for Windows 11",
+  "private": true,
+  "scripts": {
+    "dev": "cargo tauri dev --manifest-path src-tauri/Cargo.toml",
+    "build": "cargo tauri build --manifest-path src-tauri/Cargo.toml",
+    "test": "cargo test --manifest-path src-tauri/Cargo.toml",
+    "check": "cargo check --manifest-path src-tauri/Cargo.toml",
+    "fmt": "cargo fmt --manifest-path src-tauri/Cargo.toml",
+    "service:dev": "cargo run --manifest-path src-tauri/Cargo.toml --bin vaultnest-service"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

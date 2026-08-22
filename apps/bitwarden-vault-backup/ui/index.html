@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>VaultNest — encrypted Bitwarden backups</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 7v7c0 7.3-4.5 12.5-11 15C9.5 26.5 5 21.3 5 14V7l11-4Z"/><path d="m11.5 16 3 3 6-7"/></svg></div>
+        <div><strong>VaultNest</strong><span>Private backup control</span></div>
+      </div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Settings</button>
+        <button class="nav-item" data-view="destinations"><span class="nav-icon">↗</span>Destinations</button>
+        <button class="nav-item" data-view="history"><span class="nav-icon">◷</span>Backup history</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="shield-dot"></span><div><b>Local-first</b><small>Nothing leaves this device unencrypted.</small></div></div>
+        <div class="version">VaultNest 0.1.0 · Windows 11</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">SECURE VAULT OPERATIONS</p><h1 id="page-title">Your vault, safely nested.</h1></div>
+        <div class="top-actions"><span class="service-pill" id="service-pill"><i></i> Service ready</span><button class="icon-button" id="refresh-button" title="Refresh status">↻</button></div>
+      </header>
+
+      <div id="toast" class="toast" role="status"></div>
+      <section id="view-overview" class="view active-view">
+        <div class="hero-card">
+          <div><span class="hero-kicker">DAILY BACKUP AUTOMATION</span><h2>Encrypted before<br><em>it ever uploads.</em></h2><p>VaultNest turns your Bitwarden export into a private, authenticated artifact and sends it to every destination you trust.</p><button class="primary-button" id="run-backup"><span class="button-icon">↥</span>Run backup now</button></div>
+          <div class="hero-orbit"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="core-lock"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.2"/></svg></div><span class="orbit-label label-top">AES-256-GCM</span><span class="orbit-label label-bottom">ZERO-KNOWLEDGE</span></div>
+        </div>
+        <div class="metrics-grid"><div class="metric-card"><span class="metric-label">NEXT RUN</span><strong id="next-run">—</strong><small id="schedule-state">Waiting for configuration</small></div><div class="metric-card"><span class="metric-label">LAST BACKUP</span><strong id="last-run">No backup yet</strong><small id="last-detail">Your first run will appear here</small></div><div class="metric-card"><span class="metric-label">DESTINATIONS</span><strong id="destination-count">0</strong><small>configured upload targets</small></div><div class="metric-card"><span class="metric-label">CLI STATUS</span><strong id="cli-status">Checking…</strong><small>Bitwarden command line</small></div></div>
+        <div class="section-heading"><div><span class="eyebrow">PROTECTION LAYERS</span><h3>Everything important, at a glance.</h3></div><button class="text-button" data-view="settings">Review settings <span>→</span></button></div>
+        <div class="feature-grid"><article class="feature-card"><div class="feature-icon blue">⌁</div><div><h4>Private by design</h4><p>Vault JSON is held in memory, encrypted locally, and never logged in plaintext.</p></div><span class="feature-check">✓</span></article><article class="feature-card"><div class="feature-icon green">◈</div><div><h4>Independent key</h4><p>Your backup passphrase is separate from your Bitwarden master password.</p></div><span class="feature-check">✓</span></article><article class="feature-card"><div class="feature-icon amber">↻</div><div><h4>Resilient delivery</h4><p>Each destination reports its own status, so one outage does not erase the run.</p></div><span class="feature-check">✓</span></article></div>
+      </section>
+
+      <section id="view-settings" class="view">
+        <div class="section-heading page-heading"><div><span class="eyebrow">CONTROL CENTER</span><h2>Settings</h2><p>Secrets stay in the Windows credential store; this screen only shows masked state.</p></div><button class="primary-button small" id="save-settings">Save changes</button></div>
+        <div class="settings-layout"><div class="settings-main">
+          <div class="settings-card"><div class="card-title"><div class="card-symbol blue-bg">▣</div><div><h3>Bitwarden connection</h3><p>Used only during the backup run.</p></div></div><div class="form-grid"><label>CLI path<input id="bw-cli-path" placeholder="bw.exe" /></label><label>Server URL<input id="bw-server-url" placeholder="https://vault.bitwarden.com" /></label><label class="full">Account email<input id="bw-email" type="email" placeholder="you@example.com" /></label><label class="full">Master password <span class="label-hint">stored securely</span><input id="bw-password" type="password" placeholder="Leave blank to keep saved password" /></label></div></div>
+          <div class="settings-card"><div class="card-title"><div class="card-symbol purple-bg">✦</div><div><h3>Encryption</h3><p>This key protects every uploaded artifact.</p></div></div><div class="callout warning"><span>!</span><div><b>Do not lose this passphrase.</b><small>VaultNest cannot recover backups without it. Store it in a separate password manager or offline recovery kit.</small></div></div><div class="form-grid"><label class="full">Backup passphrase <span class="label-hint">scrypt + AES-256-GCM</span><input id="backup-passphrase" type="password" placeholder="Leave blank to keep saved passphrase" /></label><label class="full">Confirm new passphrase<input id="backup-passphrase-confirm" type="password" placeholder="Only needed when changing it" /></label></div></div>
+          <div class="settings-card"><div class="card-title"><div class="card-symbol green-bg">◷</div><div><h3>Daily schedule</h3><p>Runs as a background Windows service.</p></div></div><div class="form-grid schedule-grid"><label class="toggle-label">Enable daily backup<span class="switch"><input id="schedule-enabled" type="checkbox" /><i></i></span></label><label>Run at<input id="schedule-time" type="time" /></label><label>Keep local copies<select id="retention-count"><option value="7">7 backups</option><option value="14">14 backups</option><option value="30">30 backups</option><option value="0">All backups</option></select></label></div></div>
+        </div><aside class="settings-aside"><div class="side-status"><span class="status-ring"><i></i></span><b id="credential-state">Setup in progress</b><p>Complete the three sections to make the first automated run safe to start.</p><div class="check-row" id="check-bw"><span>○</span>Bitwarden password</div><div class="check-row" id="check-key"><span>○</span>Backup passphrase</div><div class="check-row" id="check-destination"><span>○</span>One destination</div></div><div class="side-tip"><span>⌁</span><b>Why encrypt twice?</b><p>Bitwarden export and VaultNest encryption are independent layers. Your backup stays confidential even if a storage account is compromised.</p></div></aside></div>
+      </section>
+
+      <section id="view-destinations" class="view"><div class="section-heading page-heading"><div><span class="eyebrow">UPLOAD TARGETS</span><h2>Destinations</h2><p>Enable one or more targets. Each receives the same encrypted artifact.</p></div><button class="primary-button small" id="save-destinations">Save destinations</button></div>
+        <div class="destination-grid"><article class="destination-card"><div class="destination-head"><div class="destination-icon local">⌂</div><div><h3>Local folder</h3><p>Fastest recovery copy</p></div><label class="mini-switch"><input id="local-enabled" type="checkbox"/><i></i></label></div><label>Folder path<input id="local-path" placeholder="C:\Users\you\Backups\VaultNest" /></label><div class="provider-foot"><span class="provider-dot green-dot"></span>Atomic copy with retention cleanup</div></article>
+          <article class="destination-card"><div class="destination-head"><div class="destination-icon telegram">➤</div><div><h3>Telegram</h3><p>Private bot document</p></div><label class="mini-switch"><input id="telegram-enabled" type="checkbox"/><i></i></label></div><div class="two-col"><label>Bot token<input id="telegram-token" type="password" placeholder="Leave blank to keep saved token" /></label><label>Chat ID<input id="telegram-chat-id" placeholder="-1001234567890" /></label></div><div class="provider-foot"><span class="provider-dot amber-dot"></span>Best for small artifacts</div></article>
+          <article class="destination-card"><div class="destination-head"><div class="destination-icon s3">S3</div><div><h3>S3-compatible</h3><p>Cloud object storage</p></div><label class="mini-switch"><input id="s3-enabled" type="checkbox"/><i></i></label></div><div class="form-stack"><label>Endpoint<input id="s3-endpoint" placeholder="https://s3.example.com" /></label><div class="two-col"><label>Bucket<input id="s3-bucket" placeholder="vault-backups" /></label><label>Region<input id="s3-region" placeholder="us-east-1" /></label></div><div class="two-col"><label>Access key<input id="s3-access-key" placeholder="Leave blank to keep saved key" /></label><label>Secret key<input id="s3-secret-key" type="password" placeholder="Leave blank to keep saved key" /></label></div><label>Object prefix<input id="s3-prefix" placeholder="vaultnest" /></label><label class="toggle-label compact">Path-style addressing<span class="switch"><input id="s3-path-style" type="checkbox"/><i></i></span></label></div><div class="provider-foot"><span class="provider-dot blue-dot"></span>Works with AWS, MinIO, Backblaze, Wasabi</div></article>
+          <article class="destination-card"><div class="destination-head"><div class="destination-icon drive">△</div><div><h3>Google Drive</h3><p>Resumable cloud upload</p></div><label class="mini-switch"><input id="google-enabled" type="checkbox"/><i></i></label></div><div class="form-stack"><label>Folder ID <span class="label-hint">optional</span><input id="google-folder-id" placeholder="1AbC…" /></label><label>OAuth refresh token<input id="google-refresh-token" type="password" placeholder="Leave blank to keep saved token" /></label></div><div class="provider-foot"><span class="provider-dot purple-dot"></span>Use a dedicated Drive folder</div></article>
+        </div>
+      </section>
+
+      <section id="view-history" class="view"><div class="section-heading page-heading"><div><span class="eyebrow">AUDIT TRAIL</span><h2>Backup history</h2><p>Only redacted run metadata is stored locally.</p></div><button class="text-button" id="refresh-history">Refresh <span>↻</span></button></div><div class="history-card"><div class="history-head"><span>RUN</span><span>ARTIFACT</span><span>DESTINATIONS</span><span>STATUS</span></div><div id="history-list" class="history-list"><div class="empty-state"><div>◷</div><h3>No backups recorded yet</h3><p>Run your first backup from the Overview screen.</p></div></div></div></section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

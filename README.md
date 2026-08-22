@@ -22,6 +22,10 @@
 
 ---
 
+## VaultNest Bitwarden Backup App
+
+This repository also contains a separate Windows 11 desktop project under [`apps/bitwarden-vault-backup`](apps/bitwarden-vault-backup/). VaultNest uses a lightweight Tauri native shell, encrypts Bitwarden CLI exports locally with scrypt and AES-256-GCM, and can upload encrypted artifacts to local storage, Telegram, S3-compatible storage, or Google Drive.
+
 ## ✨ Features
 
 | Feature | Description |

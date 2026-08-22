@@ -1,0 +1,52 @@
+[package]
+name = "vaultnest"
+version = "0.1.0"
+description = "Encrypted daily Bitwarden backups"
+authors = ["Ali Fani"]
+edition = "2021"
+default-run = "vaultnest"
+license = "MIT"
+
+[lib]
+name = "vaultnest_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "vaultnest-service"
+path = "src/bin/vaultnest-service.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.4", features = [] }
+
+[dependencies]
+tauri = { version = "2.8", features = ["tray-icon"] }
+tauri-plugin-dialog = "2.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "process", "time", "fs", "sync"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "multipart", "rustls-tls", "stream"] }
+aws-config = "1.8"
+aws-credential-types = "1.2"
+aws-sdk-s3 = "1.103"
+sha2 = "0.10"
+hex = "0.4"
+base64 = "0.22"
+rand = "0.9"
+aes-gcm = "0.10"
+scrypt = "0.11"
+zeroize = "1"
+chrono = { version = "0.4", features = ["serde", "clock"] }
+keyring = "3.6"
+directories = "6"
+urlencoding = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows-service = "0.8"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "z"
+panic = "abort"
+strip = true
